@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frio — Cook More, Waste Less</title>
+    <link rel="stylesheet" type="text/css" href="./css/style.css" />
+
+    <script>
+
+
+      function toggleShow() {
+        var menu = document.getElementById('menu')
+        var hamburger = document.getElementById('mobile-menu')
+
+        menu.classList.toggle('show')
+
+        if (menu.classList.contains('show')) {
+            hamburger.innerHTML = '&times;'
+        } else {
+            hamburger.innerHTML = '&#9776;'
+        }
+    }
+
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1 class="brand"><a href="index.html">Frio</a></h1>
+  
+       <span class="mobile-menu" id="mobile-menu" onclick="toggleShow()">&#9776;</span>
+
+      <nav>
+        <ul class="menu" id="menu">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="recipes.html">RECIPES</a></li>
+          <li><a href="fridge.html">MY FRIDGE</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    
+    <main>
+
+        <!-- Recipes Page -->
+         <section class="recipes-page">
+            <h1>Recipes</h1>
+            <p>Find the perfect meal with the ingredients you have.</p>
+            <input
+            type="text"
+            id="recipe-search"
+            placeholder="Search recipes or ingredients..."
+            >
+        
+        
+        <!-- Recipe Filters -->
+         <div class="recipe-filters">
+            <button class="filter-btn" data-filter="all">All</button>
+            <button class="filter-btn active" data-filter="can-make">Can make now</button>
+            <button class="filter-btn" data-filter="near-expiry">Near-expiry</button>
+            <button class="filter-btn" data-filter="quick">Quick & Easy</button>
+            <button class="filter-btn" data-filter="breakfast">Breakfast</button>
+            <button class="filter-btn" data-filter="lunch">Lunch</button>
+            <button class="filter-btn" data-filter="dinner">Dinner</button>
+        </div>
+        
+        <!-- Recipe Cards -->
+         <div class="recipes-results">
+            <h2>Recipes you can make now</h2>
+            <div class="recipes-grid">
+              <div class="recipes-card"
+              data-meal="breakfast"
+              data-time="15"
+              data-expiry="true"
+              data-can-make="true">
+              <img src="./img/omelette.jpg" alt="Spinach Omelette">
+              <h3>Spinach Omelette</h3>
+              <p>3 ingredients · 15 mins</p>
+            </div>
+                
+                <div class="recipes-card"
+                  data-meal="dinner"
+                  data-time="20"
+                  data-expiry="false"
+                  data-can-make="true">
+                    <img src="./img/friedrice.jpeg" alt="Egg Fried Rice">
+                    <h3>Egg Fried Rice</h3>
+                    <p>3 ingredients · 20 mins</p>
+                </div>
+                
+                <!-- Tomato Egg Stir-Fry -->
+                <div class="recipes-card"
+                data-meal="lunch"
+                data-time="15"
+                data-expiry="false"
+                data-can-make="true">
+                    <img src="./img/tomatoegg.jpg" alt="Tomato Egg Stir-Fry">
+                    <h3>Tomato Egg Stir-Fry</h3>
+                     <p>2 ingredients · 15 mins</p>
+                </div>
+
+                <!-- Garlic Chicken -->
+                <div class="recipes-card"
+                data-meal="dinner"
+                data-time="25"
+                data-expiry="false"
+                data-can-make="false">
+                    <img src="./img/garlicchicken.jpg" alt="Garlic Chicken">
+                    <h3>Garlic Chicken</h3>
+                    <p>3 ingredients · 25 mins</p>
+                </div>
+
+                <!-- Veggie Stir Fry -->
+                <div class="recipes-card"
+                data-meal="lunch"
+                data-time="20"
+                data-expiry="true"
+                data-can-make="false">
+                    <img src="./img/veggiestirfry.jpg" alt="Veggie Stir Fry">
+                    <h3>Veggie Stir Fry</h3>
+                    <p>4 ingredients · 20 mins</p>
+                </div>
+
+                <!-- Chicken Curry -->
+                <div class="recipes-card"
+                data-meal="dinner"
+                data-time="30"
+                data-expiry="false"
+                data-can-make="false">
+                    <img src="./img/chickencurry.jpg" alt="Chicken Curry">
+                    <h3>Chicken Curry</h3>
+                    <p>5 ingredients · 30 mins</p>
+                </div>
+
+            </div>
+        </div>
+
+
+        </section>
+
+
+
+    </main>
+    <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.recipes-card');
+    const search = document.getElementById('recipe-search');
+
+    let currentFilter = 'can-make';
+
+    function filterRecipes() {
+        const searchText = search.value.toLowerCase();
+
+        cards.forEach(function(card) {
+            const name = card.textContent.toLowerCase();
+            const meal = card.dataset.meal;
+            const time = Number(card.dataset.time);
+            const expiry = card.dataset.expiry;
+            const canMake = card.dataset.canMake;
+
+            let matchesFilter = false;
+
+            if (currentFilter === 'all') {
+                matchesFilter = true;
+            } else if (currentFilter === 'can-make') {
+                matchesFilter = canMake === 'true';
+            } else if (currentFilter === 'near-expiry') {
+                matchesFilter = expiry === 'true';
+            } else if (currentFilter === 'quick') {
+                matchesFilter = time <= 20;
+            } else {
+                matchesFilter = meal === currentFilter;
+            }
+
+            const matchesSearch = name.includes(searchText);
+
+            if (matchesFilter && matchesSearch) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function selectFilter(filter) {
+        currentFilter = filter;
+
+        buttons.forEach(function(button) {
+            button.classList.toggle(
+                'active',
+                button.dataset.filter === filter
+            );
+        });
+
+        filterRecipes();
+    }
+
+    buttons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            selectFilter(button.dataset.filter);
+        });
+    });
+
+    search.addEventListener('input', filterRecipes);
+
+    const params = new URLSearchParams(window.location.search);
+    const meal = params.get('meal');
+    
+    if (['breakfast', 'lunch', 'dinner'].includes(meal)) {
+        selectFilter(meal);
+    } else {
+        selectFilter('can-make');
+    }
+    </script>
+
+  </body>
+</html>

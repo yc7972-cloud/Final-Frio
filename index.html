@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frio — Cook More, Waste Less</title>
+    <link rel="stylesheet" type="text/css" href="./css/style.css" />
+
+    <script>
+
+
+      function toggleShow() {
+        var menu = document.getElementById('menu')
+        var hamburger = document.getElementById('mobile-menu')
+
+        menu.classList.toggle('show')
+
+        if (menu.classList.contains('show')) {
+            hamburger.innerHTML = '&times;'
+        } else {
+            hamburger.innerHTML = '&#9776;'
+        }
+    }
+
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1 class="brand"><a href="index.html">Frio</a></h1>
+  
+       <span class="mobile-menu" id="mobile-menu" onclick="toggleShow()">&#9776;</span>
+
+      <nav>
+        <ul class="menu" id="menu">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="recipes.html">RECIPES</a></li>
+          <li><a href="fridge.html">MY FRIDGE</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Let's use what you already have.</h1>
+
+                <p>
+                    Turn your ingredients into delicious meals,
+                    and reduce food waste.
+                </p>
+                <a href="recipes.html" class="hero-button">
+                    Find Recipes →
+                </a>
+            </div>
+        </section>
+
+        <!-- Meal Section -->
+         <section class="meal-section">
+         <h2>What Are You Cooking?</h2>
+         <div class="meal-container">
+            <a href="recipes.html?meal=breakfast" class="meal-card">
+                <img src="./img/breakfast.jpg" alt="Breakfast">
+                <h3>Breakfast</h3>
+            </a>
+
+            <a href="recipes.html?meal=lunch" class="meal-card">
+                <img src="./img/lunch.webp" alt="Lunch">
+                <h3>Lunch</h3>
+            </a>
+
+            <a href="recipes.html?meal=dinner" class="meal-card">
+                <img src="./img/dinner.jpg" alt="Dinner">
+                <h3>Dinner</h3>
+            </a>
+
+         </div>
+         </section>
+
+         <!-- CAN MAKE NOW SECTION -->
+          <section class="can-make-section">
+            <h2>Can Make Now</h2>
+            <p>Recipes using ingredients already in your fridge.</p>
+            <div class="recipe-container">
+                
+                <a href="recipes.html" class="recipe-card">
+                    <img src="./img/omelette.jpg" alt="Spinach Omelette">
+                    <h3>Spinach Omelette</h3>
+                </a>
+                <a href="recipes.html" class="recipe-card">
+                    <img src="./img/friedrice.jpeg" alt="Egg Fried Rice">
+                    <h3>Egg Fried Rice</h3>
+                </a>
+            </div>
+        </section>
+        
+        
+        <!-- EXPIRING INGREDIENTS SECTION -->
+         <section class="expiring-section">
+
+            <h2>Use These Before They Expire</h2>
+
+            <div class="expiring-list">
+                <div class="expiring-item">
+                    <p>🥛 Milk · 2 days left</p>
+                </div>
+
+                <div class="expiring-item">
+                    <p>🥬 Spinach · 3 days left</p>
+                </div>
+
+                <div class="expiring-item">
+                    <p>🍗 Chicken · 4 days left</p>
+                </div>
+            </div>
+        
+        </section>
+
+
+    </main>
+
+
+  </body>
+</html>
