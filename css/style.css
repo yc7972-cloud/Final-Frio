@@ -826,3 +826,53 @@ nav:has(.menu.show) {
         grid-column: auto;
     }
 }
+
+.delete-btn {
+    background-color: #ffe8dc;
+    color: #ff8964;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #ff8964;
+    color: white;
+}
+
+.recipes-card[data-can-make="true"] .recipe-status {
+    color: #52845b;
+    font-weight: 600;
+}
+
+.recipes-card[data-can-make="false"] .recipe-status {
+    color: #c57550;
+}
+
+.can-make-section .recipe-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.can-make-section .recipe-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+}
+
+@media (max-width: 600px) {
+    .can-make-section .recipe-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .can-make-section .recipe-card img {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+}

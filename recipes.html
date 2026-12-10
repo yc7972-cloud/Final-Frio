@@ -66,13 +66,17 @@
         
         <!-- Recipe Cards -->
          <div class="recipes-results">
-            <h2>Recipes you can make now</h2>
+            <h2 id="results-title">Recipes you can make now</h2>
+            <p id="no-recipes" hidden>
+                No matching recipes. Try another filter or add more ingredients to your fridge.
+            </p>
             <div class="recipes-grid">
               <div class="recipes-card"
               data-meal="breakfast"
               data-time="15"
               data-expiry="true"
-              data-can-make="true">
+              data-can-make="true"
+              data-ingredients="spinach,eggs,milk">
               <img src="./img/omelette.jpg" alt="Spinach Omelette">
               <h3>Spinach Omelette</h3>
               <p>3 ingredients · 15 mins</p>
@@ -82,7 +86,8 @@
                   data-meal="dinner"
                   data-time="20"
                   data-expiry="false"
-                  data-can-make="true">
+                  data-can-make="true"
+                  data-ingredients="eggs,rice,carrot">
                     <img src="./img/friedrice.jpeg" alt="Egg Fried Rice">
                     <h3>Egg Fried Rice</h3>
                     <p>3 ingredients · 20 mins</p>
@@ -93,7 +98,8 @@
                 data-meal="lunch"
                 data-time="15"
                 data-expiry="false"
-                data-can-make="true">
+                data-can-make="true"
+                data-ingredients="tomato,eggs">
                     <img src="./img/tomatoegg.jpg" alt="Tomato Egg Stir-Fry">
                     <h3>Tomato Egg Stir-Fry</h3>
                      <p>2 ingredients · 15 mins</p>
@@ -104,7 +110,8 @@
                 data-meal="dinner"
                 data-time="25"
                 data-expiry="false"
-                data-can-make="false">
+                data-can-make="false"
+                data-ingredients="garlic,chicken,butter">
                     <img src="./img/garlicchicken.jpg" alt="Garlic Chicken">
                     <h3>Garlic Chicken</h3>
                     <p>3 ingredients · 25 mins</p>
@@ -115,7 +122,8 @@
                 data-meal="lunch"
                 data-time="20"
                 data-expiry="true"
-                data-can-make="false">
+                data-can-make="false"
+                data-ingredients="spinach,carrot,broccoli,garlic">
                     <img src="./img/veggiestirfry.jpg" alt="Veggie Stir Fry">
                     <h3>Veggie Stir Fry</h3>
                     <p>4 ingredients · 20 mins</p>
@@ -126,7 +134,8 @@
                 data-meal="dinner"
                 data-time="30"
                 data-expiry="false"
-                data-can-make="false">
+                data-can-make="false"
+                data-ingredients="chicken,potato,onion,carrot,curry">
                     <img src="./img/chickencurry.jpg" alt="Chicken Curry">
                     <h3>Chicken Curry</h3>
                     <p>5 ingredients · 30 mins</p>
@@ -148,8 +157,68 @@
 
     let currentFilter = 'can-make';
 
+    const savedIngredients = localStorage.getItem('fridgeIngredients');
+    
+    let fridgeIngredients;
+    
+    if (savedIngredients) {
+        fridgeIngredients = JSON.parse(savedIngredients)
+    } else {
+        fridgeIngredients = [
+            {name: 'Milk', category: 'dairy', days: 2},
+            {name: 'Spinach', category: 'vegetable', days: 3},
+            {name: 'Chicken', category: 'meat', days: 4},
+            {name: 'Eggs', category: 'others', days: 7}
+        ];
+    }
+
+    const fridgeNames = [];
+    
+    fridgeIngredients.forEach(function(ingredient) {
+        fridgeNames.push(ingredient.name.toLowerCase());
+    });
+
+    cards.forEach(function(card) {
+        const requiredIngredients = card.dataset.ingredients.split(',');
+        let canMake = true;
+
+        const missingIngredients = [];
+
+        requiredIngredients.forEach(function(ingredient) {
+            if (!fridgeNames.includes(ingredient)) {
+                canMake = false;
+                missingIngredients.push(ingredient);
+            }
+        });
+        card.dataset.canMake = String(canMake);
+
+        let nearExpiry = false;
+        
+        fridgeIngredients.forEach(function(ingredient) {
+            if (ingredient.days <= 3 &&
+            requiredIngredients.includes(ingredient.name.toLowerCase())) {
+                nearExpiry = true;
+            }
+        });
+        
+        card.dataset.expiry = String(nearExpiry);
+
+        const status = document.createElement('p');
+
+        status.className = 'recipe-status';
+
+        if (canMake) {
+            status.textContent = '✓ All ingredients available!';
+        } else {
+            status.textContent = 'Missing: ' + missingIngredients.join(', ');
+        }
+        
+        card.appendChild(status);
+    });
+
     function filterRecipes() {
         const searchText = search.value.toLowerCase();
+        let visibleCount = 0;
 
         cards.forEach(function(card) {
             const name = card.textContent.toLowerCase();
@@ -176,14 +245,31 @@
 
             if (matchesFilter && matchesSearch) {
                 card.style.display = '';
+                visibleCount++;
             } else {
                 card.style.display = 'none';
             }
         });
+
+        document.getElementById('no-recipes').hidden = visibleCount !== 0;
+        
     }
 
     function selectFilter(filter) {
         currentFilter = filter;
+
+        const resultsTitle = document.getElementById('results-title');
+        if (filter === 'all') {
+            resultsTitle.textContent = 'All Recipes';
+        } else if (filter === 'can-make') {
+            resultsTitle.textContent = 'Recipes you can make now';
+        } else if (filter === 'near-expiry') {
+            resultsTitle.textContent = 'Use your near-expiry ingredients';
+        } else if (filter === 'quick') {
+            resultsTitle.textContent = 'Quick & Easy Recipes';
+        } else {
+            resultsTitle.textContent = filter.toUpperCase() + ' Recipes';
+        }
 
         buttons.forEach(function(button) {
             button.classList.toggle(

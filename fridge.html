@@ -113,37 +113,7 @@
             </div>
 
 
-            <div class="ingredient-list">
-
-                <div class="ingredient-card"
-                data-category="dairy"
-                data-days="2">
-                    <span>Milk</span>
-                    <span>2 days left</span>
-                </div>
-
-                <div class="ingredient-card"
-                data-category="vegetable"
-                data-days="3">
-                    <span>Spinach</span>
-                    <span>3 days left</span>
-                </div>
-
-                <div class="ingredient-card"
-                data-category="meat"
-                data-days="4">
-                    <span>Chicken</span>
-                    <span>4 days left</span>
-                </div>
-
-                <div class="ingredient-card"
-                data-category="others"
-                data-days="7">
-                    <span>Eggs</span>
-                    <span>7 days left</span>
-                </div>
-
-            </div>
+            <div class="ingredient-list"></div>
 
         </section>
 
@@ -159,6 +129,24 @@ const filterButtons = document.querySelectorAll('.fridge-filter-btn');
   // Remember which filter is selected
 let currentFilter = 'all';
 
+// Default ingredients in the fridge
+const defaultIngredients = [
+    { name: 'Milk', category: 'dairy', days: 2 },
+    { name: 'Spinach', category: 'vegetable', days: 3 },
+    { name: 'Chicken', category: 'meat', days: 4 },
+    { name: 'Eggs', category: 'others', days: 7 }
+];
+
+// Get saved ingredients from localStorage
+const savedIngredients = localStorage.getItem('fridgeIngredients');
+
+let fridgeIngredients;
+
+if (savedIngredients) {
+    fridgeIngredients = JSON.parse(savedIngredients);
+} else {
+    fridgeIngredients = defaultIngredients;
+}
 
 function filterIngredients() {
     // Find all ingredient cards, including newly added ones
@@ -245,6 +233,52 @@ cancelButton.addEventListener('click', function() {
 const ingredientForm = document.getElementById('ingredient-form');
 const ingredientList = document.querySelector('.ingredient-list');
 
+// Display all ingredients from the array
+function renderIngredients() {
+    ingredientList.innerHTML = '';
+
+    fridgeIngredients.forEach(function(ingredient, index) {
+        const newIngredient = document.createElement('div');
+
+        newIngredient.className = 'ingredient-card';
+        newIngredient.dataset.category = ingredient.category;
+        newIngredient.dataset.days = ingredient.days;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = ingredient.name;
+
+        const daysSpan = document.createElement('span');
+        daysSpan.textContent = ingredient.days + ' days left';
+
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = '×';
+        deleteButton.className = 'delete-btn';
+
+        deleteButton.addEventListener('click', function() {
+            fridgeIngredients.splice(index, 1);
+            saveIngredients();
+            renderIngredients();
+        });
+
+        newIngredient.appendChild(nameSpan);
+        newIngredient.appendChild(daysSpan);
+        newIngredient.appendChild(deleteButton);
+        ingredientList.appendChild(newIngredient);
+    });
+
+    filterIngredients();
+}
+
+renderIngredients();
+
+// Save ingredients to localStorage
+function saveIngredients() {
+    localStorage.setItem(
+        'fridgeIngredients',
+        JSON.stringify(fridgeIngredients)
+    );
+}
+
 // Add a new ingredient when the form is submitted
 ingredientForm.addEventListener('submit', function(event) {
     event.preventDefault();
@@ -256,27 +290,18 @@ ingredientForm.addEventListener('submit', function(event) {
 
     if (!name) return;
 
-    // Create a new ingredient card
-    const newIngredient = document.createElement('div');
-    newIngredient.className = 'ingredient-card';
-    newIngredient.dataset.category = category;
-    newIngredient.dataset.days = days;
+    // Add the new ingredient to the array
+    fridgeIngredients.push({
+        name: name,
+        category: category,
+        days: days
+    });
 
-    // Create ingredient name
-    const nameSpan = document.createElement('span');
-    nameSpan.textContent = name;
+    // Save the updated array
+    saveIngredients();
 
-    // Create expiry text
-    const daysSpan = document.createElement('span');
-    daysSpan.textContent = days === 1 ? '1 day left' : days + ' days left';
-
-    // Put the text inside the card
-    newIngredient.appendChild(nameSpan);
-    newIngredient.appendChild(daysSpan);
-
-    // Add the card to the fridge
-    ingredientList.appendChild(newIngredient);
-    filterIngredients();
+    // Update the ingredient list
+    renderIngredients();
 
     // Reset and close the form
     ingredientForm.reset();
