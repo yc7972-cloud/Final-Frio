@@ -132,7 +132,7 @@ nav:has(.menu.show) {
   background-position: center;
   background-repeat: no-repeat;
   min-height: 300px;
-  padding: 2rem;
+  padding: 2.5rem 2rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -147,6 +147,9 @@ nav:has(.menu.show) {
 .hero-text {
   width: 55%;
   max-width: 520px;
+  text-align: left;
+  position: relative;
+  top: 15px;
 }
 
 .hero-text h1 {
@@ -165,6 +168,7 @@ nav:has(.menu.show) {
   font-weight: 400;
   color: #3b302b;
   text-shadow: 0 1px 2px rgba(255, 248, 240, 0.8);
+  text-align: left;
 }
 
 
