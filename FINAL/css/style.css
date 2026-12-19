@@ -238,8 +238,9 @@ nav:has(.menu.show) {
   margin-top: 0.5rem;
 }
 
-.meal-card:hover img {
-  transform: scale(1.03);
+.meal-card:hover img,
+.can-make-section .recipe-card:hover img {
+    transform: scale(1.03);
 }
 
 /* 6. CAN MAKE NOW - MOBILE FIRST */
@@ -1681,4 +1682,8 @@ button.hero-button {
     margin-bottom: 15px;
     width: 100%;
     grid-column: 1 / -1;
+}
+
+.can-make-section .recipe-card img {
+    transition: transform 0.3s ease;
 }
