@@ -1187,6 +1187,8 @@ button.hero-button {
     border: none;
     cursor: pointer;
     font-family: 'Nunito', sans-serif;
+    padding-top: calc(0.85rem + 5px);
+    padding-bottom: calc(0.85rem - 5px);
 }
 
 .hero-button small {
@@ -1198,7 +1200,7 @@ button.hero-button {
     letter-spacing: 0;
     text-align: center;
     position: relative;
-    top: -6px;
+    top: -10px;
 }
 
 #random-recipe-form {
