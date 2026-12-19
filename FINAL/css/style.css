@@ -1507,7 +1507,9 @@ button.hero-button {
     width: 100%;
     padding: 12px 20px;
     border-radius: 30px;
+    font-size: 16px;
     font-weight: 700;
+    line-height: 1.5;
 }
 
 #add-matching-recipe-btn {
