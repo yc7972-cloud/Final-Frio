@@ -867,12 +867,630 @@ nav:has(.menu.show) {
 
 @media (max-width: 600px) {
     .can-make-section .recipe-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1rem;
     }
 
     .can-make-section .recipe-card img {
         height: auto;
         aspect-ratio: 1 / 1;
+    }
+}
+
+/* Restore Frio heading styles */
+h1, h2, h3 {
+    font-weight: 700;
+}
+
+/* Custom Bootstrap Modal */
+.modal-content {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 24px;
+    color: #342b27;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 24px 24px 12px;
+    border-bottom: none;
+}
+
+.modal-title {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #342b27;
+}
+
+.modal-body {
+    padding: 12px 24px 24px;
+}
+
+/* Match the modal typography with Frio */
+.modal-content,
+.modal-title,
+.modal-body label,
+.modal-body input,
+.modal-body select,
+.modal-body button {
+    font-family: 'Nunito', sans-serif;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.modal-body label {
+    font-weight: 600;
+}
+
+.modal-body input,
+.modal-body select {
+    font-weight: 400;
+}
+
+.modal-body button {
+    font-weight: 700;
+}
+
+/* Ingredient expiry status */
+
+.ingredient-card .expired {
+    color: #C94C4C;
+    font-weight: 700;
+}
+
+.ingredient-card .near-expiry {
+    color: #D98236;
+    font-weight: 700;
+}
+
+/* Ingredient details and quantity */
+
+.ingredient-name {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.ingredient-name:hover {
+    color: #ff8a60;
+}
+
+.ingredient-name small {
+    display: block;
+    color: #8c8078;
+    font-size: 0.75rem;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+#usage-actions[hidden] {
+    display: none;
+}
+
+#usage-actions {
+    justify-content: flex-start;
+}
+
+#used-some {
+    background-color: #ffe8dc;
+    color: #a65e40;
+    border: none;
+}
+
+#used-all {
+    background-color: #fbe4e4;
+    color: #c94c4c;
+    border: none;
+}
+
+/* Delete Confirmation Modal */
+
+#delete-message {
+    font-size: 1rem;
+    color: #342b27;
+    margin-bottom: 8px;
+}
+
+.delete-note {
+    font-size: 0.85rem;
+    color: #8c8078;
+    margin-bottom: 24px;
+}
+
+.delete-cancel-btn,
+#confirm-delete {
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.delete-cancel-btn {
+    background-color: white;
+    color: #342b27;
+    border: 1px solid #e8ded7;
+}
+
+#confirm-delete {
+    background-color: #f47750;
+    color: white;
+    border: none;
+}
+
+#confirm-delete:hover {
+    background-color: #ed754c;
+}
+
+/* Recipe Details Modal */
+
+.recipes-card {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.recipes-card:hover {
+    transform: translateY(-4px);
+}
+
+#recipe-modal-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+#recipe-modal-time {
+    color: #8c8078;
+    font-size: 0.9rem;
+    margin: 12px 0 20px;
+}
+
+#recipeModal h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 20px 0 12px;
+}
+
+#recipe-modal-ingredients {
+    list-style: none;
+    padding: 0;
+}
+
+#recipe-modal-ingredients li {
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    text-transform: capitalize;
+}
+
+.available-ingredient {
+    background-color: #edf5eb;
+    color: #52845b;
+}
+
+.missing-ingredient {
+    background-color: #fff0e5;
+    color: #c57550;
+}
+
+#recipe-modal-steps {
+    padding-left: 22px;
+}
+
+#recipe-modal-steps li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+/* Add Recipe Form */
+
+.recipes-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#recipe-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+#recipe-form .full-field {
+    grid-column: 1 / -1;
+}
+
+#recipe-form input,
+#recipe-form select,
+#recipe-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e8ded7;
+    border-radius: 10px;
+    background-color: #fffaf6;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    color: #342b27;
+    outline-color: #f47750;
+}
+
+#recipe-form textarea {
+    resize: vertical;
+}
+
+#recipe-form small {
+    font-size: 0.75rem;
+    color: #8c8078;
+}
+
+#recipe-image-preview {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 8px;
+}
+
+#new-recipe-image::file-selector-button {
+    background-color: #ffe8dc;
+    color: #a65e40;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 14px;
+    margin-right: 10px;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    #recipe-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Delete custom recipe */
+
+#delete-recipe-btn {
+    background-color: #fbe4e4;
+    color: #c94c4c;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+#delete-recipe-btn[hidden] {
+    display: none;
+}
+
+#confirm-delete-recipe {
+    background-color: #f47750;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+/* Homepage Random Recipe */
+
+button.hero-button {
+    border: none;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+}
+
+.hero-button small {
+    display: block;
+    font-size: 0.7em;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+#random-recipe-form {
+    display: grid;
+    gap: 18px;
+}
+
+#random-recipe-form select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e8ded7;
+    border-radius: 10px;
+    background-color: #fffaf6;
+    color: #342b27;
+    font-family: 'Nunito', sans-serif;
+}
+
+.random-note {
+    font-size: 0.85rem;
+    color: #8c8078;
+    background-color: #fff5ec;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 0;
+}
+
+#random-recipe-form button[type="submit"] {
+    background-color: #f47750;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#random-recipe-form button[type="submit"]:hover {
+    background-color: #e86b45;
+}
+
+#random-recipe-form select:focus {
+    outline: 2px solid #ff8a60;
+    outline-offset: 2px;
+    border-color: #ff8a60;
+}
+
+/* =========================
+   Shopping List Page
+   ========================= */
+
+.shopping-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+}
+
+.shopping-page > p {
+    color: #8c8078;
+    margin-bottom: 28px;
+}
+
+.shopping-progress {
+    background-color: white;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.progress-heading h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+#progress-text {
+    color: #8c8078;
+    font-size: 0.9rem;
+}
+
+.shopping-progress .progress {
+    height: 10px;
+    border-radius: 20px;
+    background-color: #ffe8dc;
+}
+
+#shopping-progress-bar {
+    background-color: #ff8a60;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#shopping-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+#shopping-input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 18px;
+    border: 1px solid #e8ded7;
+    border-radius: 12px;
+    background-color: white;
+    font-family: 'Nunito', sans-serif;
+}
+
+#shopping-input:focus {
+    outline: 2px solid #ff8a60;
+    outline-offset: 2px;
+}
+
+#shopping-form button {
+    flex-shrink: 0;
+    border: none;
+}
+
+.shopping-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.shopping-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background-color: white;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.shopping-item-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.shopping-item-label span {
+    overflow-wrap: anywhere;
+}
+
+.shopping-item input[type="checkbox"] {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    accent-color: #ff8a60;
+    cursor: pointer;
+}
+
+.shopping-item.completed span {
+    text-decoration: line-through;
+    color: #a69a91;
+}
+
+.shopping-item.completed {
+    background-color: #fffcf9;
+}
+
+#shopping-empty {
+    background-color: white;
+    border-radius: 18px;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+#shopping-empty h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+#shopping-empty p {
+    color: #8c8078;
+}
+
+#shopping-empty a {
+    color: #e87850;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#clear-completed-btn {
+    display: block;
+    margin: 24px 0 0 auto;
+    padding: 10px 18px;
+    background-color: #ffe8dc;
+    color: #a65e40;
+    border: none;
+    border-radius: 25px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#clear-completed-btn[hidden],
+#shopping-empty[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .shopping-page {
+        padding: 28px 16px 40px;
+    }
+
+    #shopping-form {
+        gap: 8px;
+    }
+
+    #shopping-form button {
+        padding: 12px 16px;
+    }
+
+    .shopping-item {
+        padding: 16px;
+    }
+}
+
+/* Shopping List Typography */
+.shopping-page {
+    font-family: 'Nunito', sans-serif;
+    color: #342b27;
+}
+
+.shopping-page h1 {
+    font-family: 'Gaegu', cursive;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #342b27;
+}
+
+.shopping-page h3,
+.shopping-page button,
+.shopping-page input {
+    font-family: 'Nunito', sans-serif;
+}
+
+.shopping-page h3 {
+    color: #342b27;
+}
+
+#add-missing-btn {
+    width: 100%;
+    margin: 12px 0 24px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 30px;
+    background-color: #ff8965;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+}
+
+#add-missing-btn[hidden] {
+    display: none;
+}
+
+#add-missing-btn:disabled {
+    background-color: #eaf3e8;
+    color: #50845a;
+    cursor: default;
+}
+
+.home-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-section-heading h2 {
+    margin-bottom: 0;
+}
+
+.home-section-heading a {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ff8965;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.home-section-heading a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .home-section-heading a {
+        font-size: 13px;
     }
 }

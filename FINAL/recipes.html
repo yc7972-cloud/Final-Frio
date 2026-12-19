@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frio — Cook More, Waste Less</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="./css/style.css" />
+
+    <script>
+
+
+      function toggleShow() {
+        var menu = document.getElementById('menu')
+        var hamburger = document.getElementById('mobile-menu')
+
+        menu.classList.toggle('show')
+
+        if (menu.classList.contains('show')) {
+            hamburger.innerHTML = '&times;'
+        } else {
+            hamburger.innerHTML = '&#9776;'
+        }
+    }
+
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1 class="brand"><a href="index.html">Frio</a></h1>
+  
+       <span class="mobile-menu" id="mobile-menu" onclick="toggleShow()">&#9776;</span>
+
+      <nav>
+        <ul class="menu" id="menu">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="recipes.html">RECIPES</a></li>
+          <li><a href="fridge.html">MY FRIDGE</a></li>
+          <li><a href="shopping.html">SHOPPING LIST</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    
+    <main>
+
+        <!-- Recipes Page -->
+         <section class="recipes-page">
+            <div class="recipes-heading">
+                <h1>Recipes</h1>
+                <button class="add-ingredient-btn"
+                data-bs-toggle="modal"
+                data-bs-target="#addRecipeModal">
+                + Add Recipe
+            </button>
+        </div>
+            <p>Find the perfect meal with the ingredients you have.</p>
+            <input
+            type="text"
+            id="recipe-search"
+            placeholder="Search recipes or ingredients..."
+            >
+        
+        
+        <!-- Recipe Filters -->
+         <div class="recipe-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="can-make">Can make now</button>
+            <button class="filter-btn" data-filter="near-expiry">Near-expiry</button>
+            <button class="filter-btn" data-filter="quick">Quick & Easy</button>
+            <button class="filter-btn" data-filter="breakfast">Breakfast</button>
+            <button class="filter-btn" data-filter="lunch">Lunch</button>
+            <button class="filter-btn" data-filter="dinner">Dinner</button>
+        </div>
+        
+        <!-- Recipe Cards -->
+         <div class="recipes-results">
+            <h2 id="results-title">Recipes you can make now</h2>
+            <p id="no-recipes" hidden>
+                No matching recipes. Try another filter or add more ingredients to your fridge.
+            </p>
+            <div class="recipes-grid">
+              <div class="recipes-card"
+              data-meal="breakfast"
+              data-time="15"
+              data-expiry="true"
+              data-can-make="true"
+              data-ingredients="spinach,eggs,milk">
+              <img src="./img/omelette.jpg" alt="Spinach Omelette">
+              <h3>Spinach Omelette</h3>
+              <p>3 ingredients · 15 mins</p>
+            </div>
+                
+                <div class="recipes-card"
+                  data-meal="dinner"
+                  data-time="20"
+                  data-expiry="false"
+                  data-can-make="true"
+                  data-ingredients="eggs,rice,carrot">
+                    <img src="./img/friedrice.jpeg" alt="Egg Fried Rice">
+                    <h3>Egg Fried Rice</h3>
+                    <p>3 ingredients · 20 mins</p>
+                </div>
+                
+                <!-- Tomato Egg Stir-Fry -->
+                <div class="recipes-card"
+                data-meal="lunch"
+                data-time="15"
+                data-expiry="false"
+                data-can-make="true"
+                data-ingredients="tomato,eggs">
+                    <img src="./img/tomatoegg.jpg" alt="Tomato Egg Stir-Fry">
+                    <h3>Tomato Egg Stir-Fry</h3>
+                     <p>2 ingredients · 15 mins</p>
+                </div>
+
+                <!-- Garlic Chicken -->
+                <div class="recipes-card"
+                data-meal="dinner"
+                data-time="25"
+                data-expiry="false"
+                data-can-make="false"
+                data-ingredients="garlic,chicken,butter">
+                    <img src="./img/garlicchicken.jpg" alt="Garlic Chicken">
+                    <h3>Garlic Chicken</h3>
+                    <p>3 ingredients · 25 mins</p>
+                </div>
+
+                <!-- Veggie Stir Fry -->
+                <div class="recipes-card"
+                data-meal="lunch"
+                data-time="20"
+                data-expiry="true"
+                data-can-make="false"
+                data-ingredients="spinach,carrot,broccoli,garlic">
+                    <img src="./img/veggiestirfry.jpg" alt="Veggie Stir Fry">
+                    <h3>Veggie Stir Fry</h3>
+                    <p>4 ingredients · 20 mins</p>
+                </div>
+
+                <!-- Chicken Curry -->
+                <div class="recipes-card"
+                data-meal="dinner"
+                data-time="30"
+                data-expiry="false"
+                data-can-make="false"
+                data-ingredients="chicken,potato,onion,carrot,curry">
+                    <img src="./img/chickencurry.jpg" alt="Chicken Curry">
+                    <h3>Chicken Curry</h3>
+                    <p>5 ingredients · 30 mins</p>
+                </div>
+
+            </div>
+        </div>
+
+
+        </section>
+
+    <!-- Add Recipe Modal -->
+    <div class="modal fade" id="addRecipeModal" tabindex="-1"
+        aria-labelledby="addRecipeTitle" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h3 class="modal-title" id="addRecipeTitle">
+                        Add New Recipe
+                    </h3>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="recipe-form">
+
+                        <div class="form-field">
+                            <label for="new-recipe-name">Recipe Name</label>
+                            <input type="text" id="new-recipe-name"
+                                placeholder="e.g. Avocado Toast" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="new-recipe-meal">Meal Type</label>
+                            <select id="new-recipe-meal">
+                                <option value="breakfast">Breakfast</option>
+                                <option value="lunch">Lunch</option>
+                                <option value="dinner">Dinner</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="new-recipe-time">Cooking Time (min)</label>
+                            <input type="number" id="new-recipe-time"
+                                min="1" placeholder="15" required>
+                        </div>
+
+                        <div class="form-field full-field">
+                            <label for="new-recipe-image">Recipe Photo (Optional)</label>
+
+                            <input type="file" id="new-recipe-image"
+                                accept="image/*">
+
+                            <small>Choose a photo from your device.</small>
+
+                            <img id="recipe-image-preview" hidden alt="Recipe photo preview">
+                        </div>
+
+                        <div class="form-field full-field">
+                            <label for="new-recipe-ingredients">Ingredients</label>
+                            <textarea id="new-recipe-ingredients" rows="3"
+                                    placeholder="avocado, bread, eggs"
+                                    required></textarea>
+                            <small>Separate ingredients with commas.</small>
+                        </div>
+
+                        <div class="form-field full-field">
+                            <label for="new-recipe-steps">Cooking Instructions</label>
+                            <textarea id="new-recipe-steps" rows="5"
+                                    placeholder="Enter one cooking step per line..."
+                                    required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="delete-cancel-btn"
+                                    data-bs-dismiss="modal">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="add-ingredient-btn">
+                                Add Recipe
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <!-- Delete Recipe Confirmation Modal -->
+    <div class="modal fade" id="deleteRecipeModal" tabindex="-1"
+        aria-labelledby="deleteRecipeTitle" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h3 class="modal-title" id="deleteRecipeTitle">
+                        Delete Recipe?
+                    </h3>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p id="delete-recipe-message"></p>
+
+                    <p class="delete-note">
+                        This action cannot be undone.
+                    </p>
+
+                    <div class="form-actions">
+                        <button type="button" class="delete-cancel-btn"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="button" id="confirm-delete-recipe">
+                            Delete Recipe
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Details Modal -->
+    <div class="modal fade" id="recipeModal" tabindex="-1"
+        aria-labelledby="recipeModalTitle" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h3 class="modal-title" id="recipeModalTitle">
+                        Recipe Details
+                    </h3>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <img id="recipe-modal-image" src="" alt="">
+
+                    <p id="recipe-modal-time"></p>
+
+                    <h4>Ingredients</h4>
+                    <ul id="recipe-modal-ingredients"></ul>
+
+                    <button type="button"
+                            id="add-missing-btn"
+                            class="add-ingredient-btn"
+                            hidden>
+                        Add Missing Ingredients to Shopping List
+                    </button>
+
+                    <h4>Instructions</h4>
+                    <ol id="recipe-modal-steps"></ol>
+
+                    <div class="form-actions">
+                        <button type="button" id="delete-recipe-btn" hidden>
+                            Delete Recipe
+                        </button>
+
+                        <button type="button" class="delete-cancel-btn"
+                                data-bs-dismiss="modal">
+                            Close
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </main>
+    <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    let cards = document.querySelectorAll('.recipes-card');
+    const search = document.getElementById('recipe-search');
+
+    let currentFilter = 'all';
+
+    // Cooking instructions for each recipe
+    const recipeInstructions = {
+        'Spinach Omelette': [
+            'Wash and chop the spinach.',
+            'Whisk the eggs with a little milk.',
+            'Heat a pan and cook the spinach until soft.',
+            'Pour in the egg mixture and cook until set.',
+            'Fold the omelette and serve warm.'
+        ],
+
+        'Egg Fried Rice': [
+            'Chop the carrot into small pieces.',
+            'Beat the eggs and scramble them in a pan.',
+            'Add the carrot and cook until tender.',
+            'Add cooked rice and stir everything together.',
+            'Season to taste and serve.'
+        ],
+
+        'Tomato Egg Stir-Fry': [
+            'Wash and chop the tomatoes.',
+            'Beat the eggs and scramble them in a pan.',
+            'Remove the eggs and cook the tomatoes until soft.',
+            'Add the eggs back into the pan.',
+            'Mix everything together and serve.'
+        ],
+
+        'Garlic Chicken': [
+            'Cut the chicken into small pieces.',
+            'Peel and mince the garlic.',
+            'Melt butter in a pan and add the garlic.',
+            'Add the chicken and cook until the internal temperature reaches 165°F (74°C).',
+            'Season to taste and serve warm.'
+        ],
+
+        'Veggie Stir Fry': [
+            'Wash and chop all the vegetables.',
+            'Mince the garlic.',
+            'Heat a little oil in a pan and add the garlic.',
+            'Add the carrot and broccoli, followed by the spinach.',
+            'Stir-fry until tender and season to taste.'
+        ],
+
+        'Chicken Curry': [
+            'Chop the chicken, potato, onion and carrot.',
+            'Cook the onion in a pan until soft.',
+            'Add the chicken and vegetables.',
+            'Add curry seasoning and water.',
+            'Simmer until the vegetables are tender and the chicken reaches 165°F (74°C).'
+        ]
+    };
+    
+    // Load custom recipes from localStorage
+    let customRecipes = JSON.parse(
+        localStorage.getItem('customRecipes') || '[]'
+    );
+
+    // Create a recipe card
+    function createRecipeCard(recipe) {
+        const card = document.createElement('div');
+
+        card.className = 'recipes-card';
+        card.dataset.meal = recipe.meal;
+        card.dataset.time = recipe.time;
+        card.dataset.ingredients = recipe.ingredients.join(',');
+        card.dataset.customId = recipe.id;
+
+        const image = document.createElement('img');
+        image.src = recipe.image || './img/breakfast.jpg';
+        image.alt = recipe.name;
+
+        const title = document.createElement('h3');
+        title.textContent = recipe.name;
+
+        const description = document.createElement('p');
+        description.textContent =
+            recipe.ingredients.length + ' ingredients · ' +
+            recipe.time + ' mins';
+
+        card.appendChild(image);
+        card.appendChild(title);
+        card.appendChild(description);
+
+        document.querySelector('.recipes-grid').appendChild(card);
+    }
+
+    // Display saved custom recipes
+    customRecipes.forEach(function(recipe) {
+        createRecipeCard(recipe);
+    });
+
+    cards = document.querySelectorAll('.recipes-card');
+    function calculateDaysLeft(expiryDate) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const expiry = new Date(expiryDate + 'T00:00:00');
+        const difference = expiry - today;
+        return Math.round(difference / (1000 * 60 * 60 * 24));
+    }
+
+    const savedIngredients = localStorage.getItem('fridgeIngredients');
+    
+    let fridgeIngredients;
+    
+    if (savedIngredients) {
+        fridgeIngredients = JSON.parse(savedIngredients)
+    } else {
+        fridgeIngredients = [
+            {name: 'Milk', category: 'dairy', days: 2},
+            {name: 'Spinach', category: 'vegetable', days: 3},
+            {name: 'Chicken', category: 'meat', days: 4},
+            {name: 'Eggs', category: 'others', days: 7}
+        ];
+    }
+
+        // Update days left based on the expiry date
+    fridgeIngredients.forEach(function(ingredient) {
+        if (ingredient.expiryDate) {
+            ingredient.days = calculateDaysLeft(ingredient.expiryDate);
+        }
+    });
+
+    const fridgeNames = [];
+    fridgeIngredients.forEach(function(ingredient) {
+        if (ingredient.days >= 0) {
+            fridgeNames.push(ingredient.name.trim().toLowerCase());
+        }
+    });
+
+    cards.forEach(function(card) {
+        const requiredIngredients = card.dataset.ingredients.split(',');
+        let canMake = true;
+
+        const missingIngredients = [];
+
+        requiredIngredients.forEach(function(ingredient) {
+            if (!fridgeNames.includes(ingredient)) {
+                canMake = false;
+                missingIngredients.push(ingredient);
+            }
+        });
+        card.dataset.canMake = String(canMake);
+
+        let nearExpiry = false;
+        
+        fridgeIngredients.forEach(function(ingredient) {
+            if (ingredient.days >= 0 &&
+                ingredient.days <= 3 &&
+                requiredIngredients.includes(ingredient.name.toLowerCase())) {
+                nearExpiry = true;
+            }
+        });
+        
+        card.dataset.expiry = String(nearExpiry);
+
+        const status = document.createElement('p');
+
+        status.className = 'recipe-status';
+
+        if (canMake) {
+            status.textContent = '✓ All ingredients available!';
+        } else {
+            status.textContent = 'Missing: ' + missingIngredients.join(', ');
+        }
+        
+        card.appendChild(status);
+    });
+
+    // Open recipe details
+    function openRecipe(card) {
+        const name = card.querySelector('h3').textContent;
+        const image = card.querySelector('img');
+        const requiredIngredients = card.dataset.ingredients.split(',');
+
+        document.getElementById('recipeModalTitle').textContent = name;
+
+        const modalImage = document.getElementById('recipe-modal-image');
+        modalImage.src = image.src;
+        modalImage.alt = name;
+
+        document.getElementById('recipe-modal-time').textContent =
+            card.dataset.time + ' minutes';
+
+        const ingredientList = document.getElementById('recipe-modal-ingredients');
+        ingredientList.innerHTML = '';
+
+        requiredIngredients.forEach(function(ingredient) {
+            const item = document.createElement('li');
+
+            if (fridgeNames.includes(ingredient)) {
+                item.textContent = '✓ ' + ingredient + ' - Available';
+                item.className = 'available-ingredient';
+            } else {
+                item.textContent = '✕ ' + ingredient + ' - Missing';
+                item.className = 'missing-ingredient';
+            }
+
+            ingredientList.appendChild(item);
+        });
+
+        // Update missing ingredients button
+        currentMissingIngredients = requiredIngredients.filter(function(ingredient) {
+            return !fridgeNames.includes(ingredient);
+        });
+
+        addMissingBtn.hidden = currentMissingIngredients.length === 0;
+        addMissingBtn.disabled = false;
+
+        addMissingBtn.textContent =
+            'Add ' + currentMissingIngredients.length +
+            ' Missing Ingredients to Shopping List';
+
+        const stepsList = document.getElementById('recipe-modal-steps');
+        stepsList.innerHTML = '';
+
+        const customRecipe = customRecipes.find(function(recipe) {
+            return recipe.id === card.dataset.customId;
+        });
+
+        // Allow users to delete their own recipes
+        const deleteRecipeButton = document.getElementById('delete-recipe-btn');
+
+        deleteRecipeButton.hidden = !customRecipe;
+
+        deleteRecipeButton.onclick = function() {
+            if (!customRecipe) return;
+
+            const detailsElement = document.getElementById('recipeModal');
+
+            const detailsModal = bootstrap.Modal.getOrCreateInstance(
+                detailsElement
+            );
+
+            const confirmationModal = bootstrap.Modal.getOrCreateInstance(
+                document.getElementById('deleteRecipeModal')
+            );
+
+            document.getElementById('delete-recipe-message').textContent =
+                'Are you sure you want to delete ' + customRecipe.name + '?';
+
+            detailsElement.addEventListener('hidden.bs.modal', function() {
+                confirmationModal.show();
+            }, { once: true });
+
+            detailsModal.hide();
+
+            document.getElementById('confirm-delete-recipe').onclick = function() {
+                customRecipes = customRecipes.filter(function(recipe) {
+                    return recipe.id !== customRecipe.id;
+                });
+
+                localStorage.setItem(
+                    'customRecipes',
+                    JSON.stringify(customRecipes)
+                );
+
+                window.location.href = 'recipes.html?filter=all';
+            };
+        };
+
+        const instructions = customRecipe
+            ? customRecipe.steps
+            : recipeInstructions[name] || [];
+
+        instructions.forEach(function(step) {
+            const item = document.createElement('li');
+            item.textContent = step;
+            stepsList.appendChild(item);
+        });
+
+        bootstrap.Modal.getOrCreateInstance(
+            document.getElementById('recipeModal')
+        ).show();
+    }
+
+    cards.forEach(function(card) {
+        card.addEventListener('click', function() {
+            openRecipe(card);
+        });
+    });
+
+    function filterRecipes() {
+        const searchText = search.value.toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach(function(card) {
+            const name = card.textContent.toLowerCase();
+            const meal = card.dataset.meal;
+            const time = Number(card.dataset.time);
+            const expiry = card.dataset.expiry;
+            const canMake = card.dataset.canMake;
+
+            let matchesFilter = false;
+
+            if (currentFilter === 'all') {
+                matchesFilter = true;
+            } else if (currentFilter === 'can-make') {
+                matchesFilter = canMake === 'true';
+            } else if (currentFilter === 'near-expiry') {
+                matchesFilter = expiry === 'true';
+            } else if (currentFilter === 'quick') {
+                matchesFilter = time <= 20;
+            } else {
+                matchesFilter = meal === currentFilter;
+            }
+
+            const matchesSearch = name.includes(searchText);
+
+            if (matchesFilter && matchesSearch) {
+                card.style.display = '';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        document.getElementById('no-recipes').hidden = visibleCount !== 0;
+        
+    }
+
+    function selectFilter(filter) {
+        currentFilter = filter;
+
+        const resultsTitle = document.getElementById('results-title');
+        if (filter === 'all') {
+            resultsTitle.textContent = 'All Recipes';
+        } else if (filter === 'can-make') {
+            resultsTitle.textContent = 'Recipes you can make now';
+        } else if (filter === 'near-expiry') {
+            resultsTitle.textContent = 'Use your near-expiry ingredients';
+        } else if (filter === 'quick') {
+            resultsTitle.textContent = 'Quick & Easy Recipes';
+        } else {
+            resultsTitle.textContent = filter.toUpperCase() + ' Recipes';
+        }
+
+        buttons.forEach(function(button) {
+            button.classList.toggle(
+                'active',
+                button.dataset.filter === filter
+            );
+        });
+
+        filterRecipes();
+    }
+
+    buttons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            selectFilter(button.dataset.filter);
+        });
+    });
+
+    search.addEventListener('input', filterRecipes);
+
+    const params = new URLSearchParams(window.location.search);
+
+    // Custom recipe form
+const recipeForm = document.getElementById('recipe-form');
+const photoInput = document.getElementById('new-recipe-image');
+const photoPreview = document.getElementById('recipe-image-preview');
+
+let recipePhoto = '';
+let photoLoading = false;
+
+// Preview and resize the selected photo
+photoInput.addEventListener('change', function() {
+    const file = photoInput.files[0];
+
+    recipePhoto = '';
+    photoPreview.hidden = true;
+    photoPreview.removeAttribute('src');
+
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        alert('Please choose an image file.');
+        photoInput.value = '';
+        return;
+    }
+
+    photoLoading = true;
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        const image = new Image();
+
+        image.onload = function() {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(
+                1,
+                800 / Math.max(image.width, image.height)
+            );
+
+            canvas.width = Math.max(1, Math.round(image.width * scale));
+            canvas.height = Math.max(1, Math.round(image.height * scale));
+
+            const context = canvas.getContext('2d');
+            context.fillStyle = '#ffffff';
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(
+                image, 0, 0, canvas.width, canvas.height
+            );
+
+            recipePhoto = canvas.toDataURL('image/jpeg', 0.7);
+
+            photoPreview.src = recipePhoto;
+            photoPreview.hidden = false;
+            photoLoading = false;
+        };
+
+        image.onerror = function() {
+            photoLoading = false;
+            photoInput.value = '';
+            alert('Please choose a supported image, such as JPG or PNG.');
+        };
+
+        image.src = event.target.result;
+    };
+
+    reader.onerror = function() {
+        photoLoading = false;
+        photoInput.value = '';
+        alert('Unable to read this photo.');
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// Save a new recipe
+recipeForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    if (photoLoading) {
+        alert('Please wait for the photo to finish loading.');
+        return;
+    }
+
+    const name = document.getElementById('new-recipe-name').value.trim();
+    const meal = document.getElementById('new-recipe-meal').value;
+    const time = Number(document.getElementById('new-recipe-time').value);
+
+    const ingredients = document.getElementById('new-recipe-ingredients')
+        .value.split(',')
+        .map(item => item.trim().toLowerCase())
+        .filter(item => item !== '');
+
+    const steps = document.getElementById('new-recipe-steps')
+        .value.split('\n')
+        .map(step => step.trim())
+        .filter(step => step !== '');
+
+    if (!name || !Number.isFinite(time) || time < 1 ||
+        ingredients.length === 0 || steps.length === 0) {
+        alert('Please complete all required fields.');
+        return;
+    }
+
+    const newRecipe = {
+        id: String(Date.now()),
+        name: name,
+        meal: meal,
+        time: time,
+        ingredients: [...new Set(ingredients)],
+        steps: steps,
+        image: recipePhoto || photoPreview.getAttribute('src') || ''
+    };
+
+    try {
+        localStorage.setItem(
+            'customRecipes',
+            JSON.stringify([...customRecipes, newRecipe])
+        );
+    } catch (error) {
+        alert('Storage is full. Please try a smaller photo or no photo.');
+        return;
+    }
+
+    window.location.href = 'recipes.html?filter=all';
+});
+    // Add missing ingredients to shopping list
+    const addMissingBtn = document.getElementById('add-missing-btn');
+    let currentMissingIngredients = [];
+
+    addMissingBtn.addEventListener('click', function() {
+
+        const shoppingItems = JSON.parse(
+            localStorage.getItem('shoppingItems') || '[]'
+        );
+
+        currentMissingIngredients.forEach(function(name) {
+
+            const alreadyExists = shoppingItems.some(function(item) {
+                return item.name.toLowerCase() === name.toLowerCase();
+            });
+
+            if (!alreadyExists) {
+                shoppingItems.push({
+                    name: name,
+                    completed: false
+                });
+            }
+        });
+
+        localStorage.setItem(
+            'shoppingItems',
+            JSON.stringify(shoppingItems)
+        );
+
+        addMissingBtn.textContent = '✓ Added to Shopping List';
+        addMissingBtn.disabled = true;
+    });
+
+    const meal = params.get('meal');
+    const time = params.get('time');
+
+    // Random recipe recommendation
+    if (params.get('random') === 'true') {
+
+        selectFilter('all');
+
+        const matchingRecipes = Array.from(cards).filter(function(card) {
+
+            const mealMatches =
+                !meal || meal === 'any' || card.dataset.meal === meal;
+
+            const timeMatches =
+                !time || time === 'any' ||
+                Number(card.dataset.time) <= Number(time);
+
+            return mealMatches && timeMatches;
+        });
+
+        const availableRecipes = matchingRecipes.filter(function(card) {
+            return card.dataset.canMake === 'true';
+        });
+
+        const expiringRecipes = availableRecipes.filter(function(card) {
+            return card.dataset.expiry === 'true';
+        });
+
+        let recipePool = matchingRecipes;
+
+        if (availableRecipes.length > 0) {
+            recipePool = availableRecipes;
+        }
+
+        if (expiringRecipes.length > 0) {
+            recipePool = expiringRecipes;
+        }
+
+        if (recipePool.length > 0) {
+            const randomIndex = Math.floor(
+                Math.random() * recipePool.length
+            );
+
+            window.addEventListener('load', function() {
+                recipePool[randomIndex].click();
+            });
+
+        } else {
+            alert('No matching recipes. Try another meal or cooking time.');
+        }
+
+        } else if (params.get('filter') === 'can-make') {
+            selectFilter('can-make');
+
+        } else if (params.get('filter') === 'all') {
+            selectFilter('all');
+
+        } else if (['breakfast', 'lunch', 'dinner'].includes(meal)) {
+            selectFilter(meal);
+
+        } else {
+            selectFilter('all');
+        }
+</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  </body>
+</html>
