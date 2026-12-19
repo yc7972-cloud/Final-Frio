@@ -117,7 +117,7 @@
     <div class="form-field">
     <label for="ingredient-quantity">Quantity</label>
     <input type="number" id="ingredient-quantity"
-    min="0.01" step="any" value="1" required>
+    min="0" step="any" value="1" required>
 </div>
 
 <div class="form-field">
@@ -137,7 +137,43 @@
     <button type="button" id="used-all">Used All</button>
 </div>
 
-    <div class="form-actions">
+<div id="used-all-message" hidden>
+    This ingredient will be removed when you save changes.
+</div>
+
+<!-- Used Some Panel -->
+<div id="used-some-panel" hidden>
+
+    <label for="used-amount">
+        How much did you use?
+    </label>
+
+    <p id="available-quantity"></p>
+
+    <div class="used-amount-row">
+        <input type="number" id="used-amount"
+            min="0.01" step="any"
+            placeholder="Enter amount">
+
+        <span id="used-amount-unit"></span>
+    </div>
+
+    <p id="remaining-quantity"></p>
+    <p id="used-amount-error"></p>
+
+    <div class="used-some-actions">
+        <button type="button" id="cancel-used-some">
+            Cancel
+        </button>
+
+        <button type="button" id="confirm-used-some">
+            Apply
+        </button>
+    </div>
+
+</div>
+
+    <div class="form-actions" id="ingredient-form-actions">
       <button type="button" id="cancel-ingredient"
                     data-bs-dismiss="modal">
             Cancel
@@ -370,6 +406,13 @@ modalElement.addEventListener('hidden.bs.modal', function() {
     modalTitle.textContent = 'Add New Ingredient';
     saveButton.textContent = 'Add Ingredient';
     usageActions.hidden = true;
+
+    usedSomePanel.hidden = true;
+    usedAmount.value = '';
+    usedAmountError.textContent = '';
+    remainingQuantity.textContent = '';
+    confirmUsedSome.disabled = true;
+    document.getElementById('ingredient-form-actions').hidden = false;
 });
 
 // Display all ingredients from the array
@@ -470,7 +513,21 @@ ingredientForm.addEventListener('submit', function(event) {
     const unit = document.getElementById('ingredient-unit').value;
     const days = calculateDaysLeft(expiryDate);
 
-    if (!name || !expiryDate || quantity <= 0) return;
+    if (!name || !expiryDate ||
+        !Number.isFinite(quantity) || quantity < 0) return;
+
+    if (editingIndex === -1 && quantity === 0) {
+        const quantityInput =
+            document.getElementById('ingredient-quantity');
+
+        quantityInput.setCustomValidity(
+            'Please enter a quantity greater than 0.'
+        );
+
+        quantityInput.reportValidity();
+        quantityInput.setCustomValidity('');
+        return;
+    }
 
     const updatedIngredient = {
         name: name,
@@ -483,6 +540,8 @@ ingredientForm.addEventListener('submit', function(event) {
 
     if (editingIndex === -1) {
         fridgeIngredients.push(updatedIngredient);
+    } else if (quantity === 0) {
+        fridgeIngredients.splice(editingIndex, 1);
     } else {
         fridgeIngredients[editingIndex] = updatedIngredient;
     }
@@ -494,49 +553,158 @@ ingredientForm.addEventListener('submit', function(event) {
 });
 
 // Use part of an ingredient
+const usedSomePanel = document.getElementById('used-some-panel');
+const usedAmount = document.getElementById('used-amount');
+const remainingQuantity = document.getElementById('remaining-quantity');
+const usedAmountError = document.getElementById('used-amount-error');
+const confirmUsedSome = document.getElementById('confirm-used-some');
+
+let quantityBeforeUsedAll = null;
+
+// Open the quantity panel
 document.getElementById('used-some').addEventListener('click', function() {
     if (editingIndex === -1) return;
 
-    const ingredient = fridgeIngredients[editingIndex];
-    const currentQuantity = ingredient.quantity ?? 1;
+    if (quantityBeforeUsedAll !== null) {
+        document.getElementById('ingredient-quantity').value =
+            quantityBeforeUsedAll;
 
-    const amount = Number(prompt(
-        'How much did you use? (' + (ingredient.unit || 'pcs') + ')'
-    ));
+        resetUsedAll();
+    }
 
-    if (!Number.isFinite(amount) || amount <= 0) return;
+    const currentQuantity = Number(
+        document.getElementById('ingredient-quantity').value
+    );
 
-    if (amount > currentQuantity) {
-        alert('You do not have that much.');
+    const unit = document.getElementById('ingredient-unit').value;
+
+    document.getElementById('available-quantity').textContent =
+        'Available: ' + currentQuantity + ' ' + unit;
+
+    document.getElementById('used-amount-unit').textContent = unit;
+
+    usedAmount.value = '';
+    usedAmount.max = currentQuantity;
+    remainingQuantity.textContent = '';
+    usedAmountError.textContent = '';
+    confirmUsedSome.disabled = true;
+
+    usedSomePanel.hidden = false;
+    document.getElementById('ingredient-form-actions').hidden = true;
+    usedAmount.focus();
+});
+
+// Check the amount and preview remaining quantity
+usedAmount.addEventListener('input', function() {
+    if (editingIndex === -1) return;
+
+    const currentQuantity = Number(
+        document.getElementById('ingredient-quantity').value
+    );
+
+    const unit = document.getElementById('ingredient-unit').value;
+    const amount = Number(usedAmount.value);
+
+    usedAmountError.textContent = '';
+    remainingQuantity.textContent = '';
+    confirmUsedSome.disabled = true;
+
+    if (usedAmount.value === '') return;
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        usedAmountError.textContent = 'Please enter a valid amount.';
         return;
     }
 
-    if (amount === currentQuantity) {
-        fridgeIngredients.splice(editingIndex, 1);
-    } else {
-        ingredient.quantity = Number(
-            (currentQuantity - amount).toFixed(2)
-        );
+    if (!Number.isFinite(currentQuantity) ||
+        amount > currentQuantity) {
+        usedAmountError.textContent = 'You do not have that much.';
+        return;
     }
 
-    saveIngredients();
-    renderIngredients();
+    const remaining = Number(
+        (currentQuantity - amount).toFixed(8)
+    );
 
-    bootstrap.Modal.getInstance(modalElement).hide();
+    remainingQuantity.textContent =
+        'Remaining: ' + remaining + ' ' + unit;
+
+    confirmUsedSome.disabled = false;
+});
+
+// Cancel using part of an ingredient
+document.getElementById('cancel-used-some')
+    .addEventListener('click', function() {
+        usedSomePanel.hidden = true;
+        usedAmount.value = '';
+
+        document.getElementById('ingredient-form-actions').hidden = false;
+    });
+
+// Confirm the amount used
+confirmUsedSome.addEventListener('click', function() {
+    if (editingIndex === -1) return;
+
+    const quantityInput =
+        document.getElementById('ingredient-quantity');
+
+    const currentQuantity = Number(quantityInput.value);
+    const amount = Number(usedAmount.value);
+
+    if (!Number.isFinite(currentQuantity) ||
+        !Number.isFinite(amount) ||
+        amount <= 0 || amount > currentQuantity) return;
+
+    const remaining = Number(
+        (currentQuantity - amount).toFixed(8)
+    );
+
+    quantityInput.value = remaining;
+    resetUsedAll();
+
+    usedSomePanel.hidden = true;
+    usedAmount.value = '';
+
+    document.getElementById('ingredient-form-actions').hidden = false;
 });
 
 // Use all of an ingredient
 document.getElementById('used-all').addEventListener('click', function() {
     if (editingIndex === -1) return;
 
-    fridgeIngredients.splice(editingIndex, 1);
+    if (quantityBeforeUsedAll === null) {
+        quantityBeforeUsedAll =
+            document.getElementById('ingredient-quantity').value;
+    }
 
-    saveIngredients();
-    renderIngredients();
+    document.getElementById('ingredient-quantity').value = 0;
 
-    bootstrap.Modal.getInstance(modalElement).hide();
+    usedSomePanel.hidden = true;
+    usedAmount.value = '';
+
+    document.getElementById('ingredient-form-actions').hidden = false;
+
+    document.getElementById('used-all').classList.add('selected');
+    document.getElementById('used-all').textContent = '✓ All Used';
+
+    document.getElementById('used-all-message').hidden = false;
 });
 
+// Reset Used All feedback
+function resetUsedAll() {
+    document.getElementById('used-all').classList.remove('selected');
+    document.getElementById('used-all').textContent = 'Used All';
+    document.getElementById('used-all-message').hidden = true;
+
+    quantityBeforeUsedAll = null;
+}
+
+// Reset when quantity is manually changed
+document.getElementById('ingredient-quantity')
+    .addEventListener('input', resetUsedAll);
+
+// Reset when the modal closes
+modalElement.addEventListener('hidden.bs.modal', resetUsedAll);
 
   </script>
 
